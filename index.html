@@ -52,8 +52,8 @@
                 </div>
                 <h1 class="text-xl font-extrabold text-slate-900">Đánh giá KPI Trực tuyến</h1>
                 <p class="text-sm text-slate-500 mt-1">Trường Tiểu học Tân Thành • Quảng Trị</p>
-                <div id="auth-mode-badge" class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200">
-                    Đang kiểm tra kết nối máy chủ...
+                <div id="auth-mode-badge" class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    Đang kết nối máy chủ Firebase...
                 </div>
             </div>
 
@@ -68,17 +68,21 @@
                 <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4">
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">Email đăng nhập</label>
-                        <input type="email" id="login-email" required placeholder="gv.tanthanh@gmail.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm">
+                        <input type="email" id="login-email" required value="thiemhonghoa@gmail.com" placeholder="gv.tanthanh@gmail.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">Mật khẩu</label>
-                        <input type="password" id="login-password" required placeholder="Nhập mật khẩu" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm">
+                        <div class="relative">
+                            <input type="password" id="login-password" required placeholder="Nhập mật khẩu" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm pr-12">
+                            <button type="button" onclick="togglePass('login-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-500 hover:text-blue-700 font-semibold">Hiện</button>
+                        </div>
                     </div>
                     <button type="submit" id="btn-login" class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-700 to-teal-600 hover:from-blue-800 hover:to-teal-700 text-white font-bold shadow-md transition">
                         Đăng nhập hệ thống
                     </button>
-                    <div class="text-center">
-                        <button type="button" onclick="handleForgotPassword()" class="text-xs text-blue-700 hover:underline font-medium">Quên mật khẩu?</button>
+                    <div class="flex items-center justify-between text-xs pt-1">
+                        <button type="button" onclick="fillAdminQuick()" class="text-teal-700 hover:underline font-semibold">Điền nhanh Admin</button>
+                        <button type="button" onclick="handleForgotPassword()" class="text-blue-700 hover:underline font-medium">Quên mật khẩu?</button>
                     </div>
                 </form>
 
@@ -124,7 +128,10 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1">Mật khẩu (tối thiểu 6 ký tự) <span class="text-red-500">*</span></label>
-                        <input type="password" id="reg-password" required minlength="6" placeholder="Tối thiểu 6 ký tự" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm">
+                        <div class="relative">
+                            <input type="password" id="reg-password" required minlength="6" placeholder="Tối thiểu 6 ký tự" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm pr-12">
+                            <button type="button" onclick="togglePass('reg-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-500 hover:text-blue-700 font-semibold">Hiện</button>
+                        </div>
                     </div>
                     <button type="submit" id="btn-register" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold shadow-md transition">
                         Tạo tài khoản & Vào hệ thống
@@ -133,7 +140,7 @@
 
                 <p class="mt-4 text-[11px] text-slate-400 text-center leading-relaxed">
                     Tài khoản đăng ký mới có quyền <strong>Tự chấm & xem phiếu của mình</strong>.<br>
-                    Ban Giám hiệu / Tổ trưởng sẽ được phân quyền <strong>Quản trị & Duyệt</strong>.
+                    Tài khoản <strong>thiemhonghoa@gmail.com</strong> có toàn quyền <strong>Quản trị & Duyệt</strong>.
                 </p>
             </div>
         </div>
@@ -258,18 +265,6 @@
                                     <option value="Tháng 10/2027">Tháng 10/2027</option>
                                     <option value="Tháng 11/2027">Tháng 11/2027</option>
                                     <option value="Tháng 12/2027">Tháng 12/2027</option>
-                                    <option value="Tháng 1/2017">Tháng 1/2017</option>
-                                    <option value="Tháng 2/2017">Tháng 2/2017</option>
-                                    <option value="Tháng 3/2017">Tháng 3/2017</option>
-                                    <option value="Tháng 4/2017">Tháng 4/2017</option>
-                                    <option value="Tháng 5/2017">Tháng 5/2017</option>
-                                    <option value="Tháng 6/2017">Tháng 6/2017</option>
-                                    <option value="Tháng 7/2017">Tháng 7/2017</option>
-                                    <option value="Tháng 8/2017">Tháng 8/2017</option>
-                                    <option value="Tháng 9/2017">Tháng 9/2017</option>
-                                    <option value="Tháng 10/2017">Tháng 10/2017</option>
-                                    <option value="Tháng 11/2017">Tháng 11/2017</option>
-                                    <option value="Tháng 12/2017">Tháng 12/2017</option>
                                 </select>
                             </div>
                         </div>
@@ -482,8 +477,7 @@
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // =========================================================================
-        // BƯỚC QUAN TRỌNG: DÁN CẤU HÌNH FIREBASE CỦA DỰ ÁN kpi-tan-thanh-61485 VÀO ĐÂY
-        // (Lấy tại Firebase Console -> Project settings -> General -> Your apps -> Web)
+        // CẤU HÌNH FIREBASE DỰ ÁN kpi-tan-thanh-61485
         // =========================================================================
         const FIREBASE_CONFIG = {
             apiKey: "AIzaSyAq66BfD8KZMd8BckfWlSjiDcuOZSo-1QM",
@@ -494,7 +488,7 @@
             appId: "1:108589801628:web:02cb7676fd386f158ccd59"
         };
 
-        // Danh sách email Quản trị viên (Ban Giám hiệu) để mở tab Quản trị & Duyệt
+        // Email quản trị (có toàn quyền xem, duyệt, xóa, xuất Excel)
         const ADMIN_EMAILS = [
             "thiemhonghoa@gmail.com"
         ];
@@ -537,11 +531,36 @@
         let currentUser = null;
         let currentProfile = null;
         let isAdmin = false;
-        let isConfigured = !FIREBASE_CONFIG.apiKey.startsWith("DAN_");
         let myRecords = [];
         let adminRecords = [];
         let unsubMy = null, unsubAdmin = null;
         let activeReviewRecord = null;
+
+        function explainAuthError(err) {
+            const code = err?.code || '';
+            if (code === 'auth/invalid-credential' || code === 'auth/wrong-password') return 'Sai mật khẩu hoặc email chưa đúng. Vui lòng kiểm tra lại!';
+            if (code === 'auth/user-not-found') return 'Email này chưa được tạo tài khoản. Hãy chuyển sang tab Đăng ký tài khoản.';
+            if (code === 'auth/email-already-in-use') return 'Email này đã được đăng ký rồi. Hãy chuyển sang tab Đăng nhập!';
+            if (code === 'auth/operation-not-allowed') return 'Chưa bật đăng nhập Email/Password trên Firebase Console (Authentication → Sign-in method).';
+            if (code === 'auth/unauthorized-domain') return 'Tên miền GitHub Pages chưa được cấp phép trong Firebase (Authentication → Settings → Authorized domains).';
+            if (code === 'auth/too-many-requests') return 'Bạn thao tác quá nhiều lần liên tiếp. Vui lòng đợi 5 phút rồi thử lại.';
+            if (code === 'auth/weak-password') return 'Mật khẩu quá ngắn (cần tối thiểu 6 ký tự).';
+            return `Lỗi Firebase (${code || err?.message || 'không rõ'}).`;
+        }
+
+        window.togglePass = function(inputId, btn) {
+            const el = document.getElementById(inputId);
+            if (!el) return;
+            if (el.type === 'password') { el.type = 'text'; btn.textContent = 'Ẩn'; }
+            else { el.type = 'password'; btn.textContent = 'Hiện'; }
+        };
+
+        window.fillAdminQuick = function() {
+            switchAuthTab('login');
+            document.getElementById('login-email').value = 'thiemhonghoa@gmail.com';
+            document.getElementById('login-password').focus();
+            showToast('Đã điền email quản trị thiemhonghoa@gmail.com. Hãy nhập mật khẩu!', 'info');
+        };
 
         function populatePeriodFilter() {
             const sel = document.getElementById('filter-period');
@@ -557,11 +576,6 @@
         function initApp() {
             populatePeriodFilter();
             const badge = document.getElementById('auth-mode-badge');
-            if (!isConfigured) {
-                badge.className = 'mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-red-50 text-red-700 border border-red-200';
-                badge.textContent = 'Chưa dán khóa FIREBASE_CONFIG của dự án kpi-tan-thanh-61485';
-                return;
-            }
             const app = initializeApp(FIREBASE_CONFIG);
             auth = getAuth(app);
             db = getFirestore(app);
@@ -577,22 +591,34 @@
                     document.getElementById('app-screen').classList.add('hidden');
                     return;
                 }
+                const emailLower = (user.email || '').toLowerCase();
+                const isListedAdmin = ADMIN_EMAILS.map(x => x.toLowerCase()).includes(emailLower);
+
                 try {
                     const pSnap = await getDoc(doc(db, 'users', user.uid));
                     currentProfile = pSnap.exists() ? pSnap.data() : {
-                        fullName: user.email.split('@')[0], role: 'GV', campus: 'Hóa Tiến', dept: 'Tổ 1-2', isAdmin: false
+                        fullName: isListedAdmin ? 'Đinh Thiêm' : user.email.split('@')[0],
+                        role: isListedAdmin ? 'CBQL' : 'GV',
+                        campus: isListedAdmin ? 'Toàn trường' : 'Hóa Tiến',
+                        dept: isListedAdmin ? 'Ban Giám hiệu' : 'Tổ 1-2',
+                        isAdmin: isListedAdmin
                     };
                 } catch (e) {
-                    currentProfile = { fullName: user.email.split('@')[0], role: 'GV', campus: 'Hóa Tiến', dept: 'Tổ 1-2', isAdmin: false };
+                    currentProfile = {
+                        fullName: isListedAdmin ? 'Đinh Thiêm' : user.email.split('@')[0],
+                        role: isListedAdmin ? 'CBQL' : 'GV',
+                        campus: isListedAdmin ? 'Toàn trường' : 'Hóa Tiến',
+                        dept: isListedAdmin ? 'Ban Giám hiệu' : 'Tổ 1-2',
+                        isAdmin: isListedAdmin
+                    };
                 }
-                isAdmin = Boolean(currentProfile.isAdmin) || ADMIN_EMAILS.map(x => x.toLowerCase()).includes((user.email || '').toLowerCase());
+                isAdmin = Boolean(currentProfile.isAdmin) || isListedAdmin;
 
                 document.getElementById('auth-screen').classList.add('hidden');
                 document.getElementById('app-screen').classList.remove('hidden');
                 document.getElementById('header-user-info').textContent = `${currentProfile.fullName} (${isAdmin ? 'Quản trị' : ROLE_LABELS[currentProfile.role] || 'GV'})`;
                 document.getElementById('btn-tab-admin').classList.toggle('hidden', !isAdmin);
 
-                // Điền sẵn thông tin vào form tự chấm
                 document.getElementById('input-fullname').value = currentProfile.fullName || '';
                 document.getElementById('input-role').value = currentProfile.role || 'GV';
                 document.getElementById('input-campus').value = currentProfile.campus || 'Hóa Tiến';
@@ -600,7 +626,6 @@
                 renderPart1Criteria();
                 renderPart2Criteria();
 
-                // Lắng nghe phiếu của chính mình
                 const qMy = query(collection(db, 'kpi_submissions'), where('userId', '==', user.uid));
                 unsubMy = onSnapshot(qMy, (snap) => {
                     myRecords = snap.docs.map(d => ({ id: d.id, ...d.data() }))
@@ -608,7 +633,6 @@
                     renderMyTable();
                 }, err => console.error(err));
 
-                // Nếu là Quản trị thì lắng nghe toàn trường
                 if (isAdmin) {
                     unsubAdmin = onSnapshot(collection(db, 'kpi_submissions'), (snap) => {
                         adminRecords = snap.docs.map(d => ({ id: d.id, ...d.data() }))
@@ -637,7 +661,6 @@
 
         window.handleLogin = async function(e) {
             e.preventDefault();
-            if (!isConfigured) { showToast('Vui lòng dán khóa FIREBASE_CONFIG vào tệp index.html trước!', 'error'); return; }
             const email = document.getElementById('login-email').value.trim();
             const pass = document.getElementById('login-password').value;
             const btn = document.getElementById('btn-login');
@@ -646,7 +669,8 @@
                 await signInWithEmailAndPassword(auth, email, pass);
                 showToast('Đăng nhập thành công!', 'success');
             } catch (err) {
-                showToast('Sai email hoặc mật khẩu, vui lòng kiểm tra lại.', 'error');
+                console.error(err);
+                showToast(explainAuthError(err), 'error');
             } finally {
                 btn.disabled = false; btn.textContent = 'Đăng nhập hệ thống';
             }
@@ -654,7 +678,6 @@
 
         window.handleRegister = async function(e) {
             e.preventDefault();
-            if (!isConfigured) { showToast('Vui lòng dán khóa FIREBASE_CONFIG vào tệp index.html trước!', 'error'); return; }
             const fullName = document.getElementById('reg-fullname').value.trim();
             const role = document.getElementById('reg-role').value;
             const campus = document.getElementById('reg-campus').value;
@@ -672,7 +695,8 @@
                 });
                 showToast('Tạo tài khoản thành công!', 'success');
             } catch (err) {
-                showToast('Không thể tạo tài khoản (có thể email đã tồn tại hoặc mật khẩu < 6 ký tự).', 'error');
+                console.error(err);
+                showToast(explainAuthError(err), 'error');
             } finally {
                 btn.disabled = false; btn.textContent = 'Tạo tài khoản & Vào hệ thống';
             }
@@ -683,9 +707,10 @@
             if (!email) { showToast('Nhập email vào ô trên trước khi bấm Quên mật khẩu.', 'warning'); return; }
             try {
                 await sendPasswordResetEmail(auth, email);
-                showToast('Đã gửi liên kết đặt lại mật khẩu về email của bạn.', 'success');
-            } catch (e) {
-                showToast('Không gửi được email đặt lại mật khẩu.', 'error');
+                showToast('Đã gửi liên kết đặt lại mật khẩu về email! Vui lòng kiểm tra cả Hộp thư đến và Spam.', 'success');
+            } catch (err) {
+                console.error(err);
+                showToast(explainAuthError(err), 'error');
             }
         };
 
@@ -994,7 +1019,7 @@
             const d = document.createElement('div');
             d.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white flex justify-between gap-2 ${bg}`;
             d.innerHTML = `<span>${msg}</span><button onclick="this.parentElement.remove()" class="font-bold">✕</button>`;
-            c.appendChild(d); setTimeout(() => d.remove(), 4500);
+            c.appendChild(d); setTimeout(() => d.remove(), 5500);
         }
 
         initApp();
